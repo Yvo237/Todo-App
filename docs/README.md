@@ -1,20 +1,3 @@
-# 📋 Todo Application - Documentation Complète
-
-## Table des matières
-1. [Introduction](#introduction)
-2. [Architecture et Stack Technique](#architecture-et-stack-technique)
-3. [Fonctionnalités](#fonctionnalités)
-4. [Structure du Projet](#structure-du-projet)
-5. [Guide d'Installation](#guide-dinstallation)
-6. [Mode d'Emploi](#mode-demploi)
-7. [API Documentation](#api-documentation)
-8. [Déploiement](#déploiement)
-9. [Développement](#développement)
-10. [Contributions](#contributions)
-
----
-
-## Introduction
 
 Cette application Todo est une solution complète de gestion de tâches développée avec une architecture moderne et robuste. Elle permet aux utilisateurs de créer, organiser, filtrer et suivre leurs tâches quotidiennes avec une interface utilisateur intuitive et responsive.
 
@@ -102,20 +85,20 @@ L'application respecte l'architecture 3-tiers, séparant clairement les responsa
 ## Fonctionnalités
 
 ### Fonctionnalités Principales
-- ✅ **CRUD Complet** : Création, lecture, mise à jour, suppression des tâches
-- 🎯 **Gestion des Priorités** : 4 niveaux (Faible, Moyenne, Élevée, Urgente)
-- 🔍 **Recherche et Filtrage** : Recherche textuelle et filtres par statut/priorité
-- 🌙 **Mode Sombre/Clair** : Interface adaptative avec persistance des préférences
-- 📊 **Statistiques** : Tableau de bord avec métriques en temps réel
-- ✏️ **Édition Inline** : Modification directe des tâches
-- 📱 **Responsive Design** : Interface adaptée à tous les écrans
+- **CRUD Complet** : Création, lecture, mise à jour, suppression des tâches
+- **Gestion des Priorités** : 4 niveaux (Faible, Moyenne, Élevée, Urgente)
+- **Recherche et Filtrage** : Recherche textuelle et filtres par statut/priorité
+- **Mode Sombre/Clair** : Interface adaptative avec persistance des préférences
+- **Statistiques** : Tableau de bord avec métriques en temps réel
+- **Édition Inline** : Modification directe des tâches
+- **Responsive Design** : Interface adaptée à tous les écrans
 
 ### Fonctionnalités Avancées
-- 🔄 **Synchronisation Temps Réel** : Mise à jour instantanée de l'interface
-- 💾 **Persistance Locale** : Sauvegarde des préférences utilisateur
-- 🚀 **Performance Optimisée** : Chargement rapide et interface fluide
-- 🛡️ **Validation Robuste** : Contrôles de saisie côté client et serveur
-- 🔧 **Mode Développement** : Support des environnements de développement
+- **Synchronisation Temps Réel** : Mise à jour instantanée de l'interface
+- **Persistance Locale** : Sauvegarde des préférences utilisateur
+- **Performance Optimisée** : Chargement rapide et interface fluide
+- **Validation Robuste** : Contrôles de saisie côté client et serveur
+- **Mode Développement** : Support des environnements de développement
 
 ---
 
@@ -123,27 +106,27 @@ L'application respecte l'architecture 3-tiers, séparant clairement les responsa
 
 ```
 todo-app/
-├── 📁 backend/                    # API Go
-│   ├── 📁 config/                 # Configuration base de données
-│   ├── 📁 controller/             # Couche présentation (API)
-│   ├── 📁 dto/                    # Data Transfer Objects
-│   ├── 📁 models/                 # Entités métier
-│   ├── 📁 repository/             # Couche persistance
-│   ├── 📁 service/                # Couche métier
-│   ├── 📄 main.go                 # Point d'entrée
-│   ├── 📄 go.mod                  # Dépendances Go
-│   └── 📄 Dockerfile              # Image Docker backend
-├── 📁 frontend/                   # Interface React
-│   ├── 📁 src/
-│   │   ├── 📁 components/         # Composants React
-│   │   ├── 📄 App.tsx             # Composant principal
-│   │   └── 📄 main.tsx            # Point d'entrée
-│   ├── 📄 package.json            # Dépendances Node.js
-│   ├── 📄 vite.config.ts          # Configuration Vite
-│   └── 📄 Dockerfile              # Image Docker frontend
-├── 📁 docs/                       # Documentation
-├── 📄 docker-compose.yml          # Orchestration des services
-└── 📄 README.md                   # Documentation principale
+├──  backend/                    # API Go
+│   ├──  config/                 # Configuration base de données
+│   ├──  controller/             # Couche présentation (API)
+│   ├──  dto/                    # Data Transfer Objects
+│   ├──  models/                 # Entités métier
+│   ├──  repository/             # Couche persistance
+│   ├──  service/                # Couche métier
+│   ├──  main.go                 # Point d'entrée
+│   ├──  go.mod                  # Dépendances Go
+│   └──  Dockerfile              # Image Docker backend
+├──  frontend/                   # Interface React
+│   ├──  src/
+│   │   ├──  components/         # Composants React
+│   │   ├──  App.tsx             # Composant principal
+│   │   └──  main.tsx            # Point d'entrée
+│   ├──  package.json            # Dépendances Node.js
+│   ├──  vite.config.ts          # Configuration Vite
+│   └──  Dockerfile              # Image Docker frontend
+├──  docs/                       # Documentation
+├──  docker-compose.yml          # Orchestration des services
+└──  README.md                   # Documentation principale
 ```
 
 ### Détail des Couches
@@ -410,55 +393,6 @@ services:
       - todo-network
 ```
 
-2. **Lancement en production**
-```bash
-docker-compose -f docker-compose.prod.yml up -d
-```
-
-### Bonnes Pratiques Implémentées
-
-#### Backend
-- ✅ **Injection de Dépendances** : Services injectés dans les contrôleurs
-- ✅ **Validation des Données** : Contrôles côté serveur
-- ✅ **Gestion d'Erreurs** : Codes de statut HTTP appropriés
-- ✅ **Logging** : Traçabilité des opérations
-- ✅ **CORS** : Configuration pour les requêtes cross-origin
-
-#### Frontend
-- ✅ **Composants Réutilisables** : Architecture modulaire
-- ✅ **Gestion d'État** : État local et persistance
-- ✅ **Validation Côté Client** : Contrôles de saisie
-- ✅ **UX/UI** : Interface intuitive et responsive
-- ✅ **Performance** : Optimisations de rendu
-
-### Tests
-
-#### Backend Tests
-```bash
-cd backend
-go test ./...
-```
-
-#### Frontend Tests
-```bash
-cd frontend
-npm test
-```
-
-### Linting et Formatage
-
-#### Backend
-```bash
-cd backend
-go fmt ./...
-go vet ./...
-```
-
-#### Frontend
-```bash
-cd frontend
-npm run lint
-```
 
 ---
 
@@ -486,33 +420,12 @@ npm run lint
 - Suivre les conventions de nommage camelCase
 - Utiliser des hooks personnalisés quand approprié
 
-### Roadmap
-
-#### Fonctionnalités Futures
-- [ ] **Authentification** : Système de connexion utilisateur
-- [ ] **Catégories** : Organisation des tâches par catégories
-- [ ] **Échéances** : Dates de fin pour les tâches
-- [ ] **Notifications** : Rappels et notifications
-- [ ] **Export/Import** : Sauvegarde et restauration des données
-- [ ] **API GraphQL** : Alternative à l'API REST
-- [ ] **Tests E2E** : Tests d'intégration complets
-- [ ] **Monitoring** : Observabilité et métriques
-
-#### Améliorations Techniques
-- [ ] **Cache Redis** : Mise en cache pour les performances
-- [ ] **Rate Limiting** : Protection contre les abus
-- [ ] **Logging Centralisé** : ELK Stack ou équivalent
-- [ ] **CI/CD** : Pipeline de déploiement automatisé
-- [ ] **Monitoring** : APM et alertes
-- [ ] **Sécurité** : Audit de sécurité et bonnes pratiques
-
----
 
 
 ### Issues et Bugs
-- 🐛 **Signaler un bug** : Créer une issue avec le label `bug`
-- 💡 **Suggérer une fonctionnalité** : Créer une issue avec le label `enhancement`
-- ❓ **Question** : Créer une issue avec le label `question`
+-  **Signaler un bug** : Créer une issue avec le label `bug`
+-  **Suggérer une fonctionnalité** : Créer une issue avec le label `enhancement`
+-  **Question** : Créer une issue avec le label `question`
 ---
 
 *Dernière mise à jour : septembre 2025*
