@@ -2,8 +2,10 @@
 FROM golang:1.22 AS build
 WORKDIR /app
 COPY go.mod go.sum ./
+RUN go env -w GOPROXY=direct
 RUN go mod download
 COPY . .
+RUN go mod tidy
 RUN CGO_ENABLED=0 GOOS=linux go build -a -installsuffix cgo -o todo-app .
 
 # Runtime stage - utiliser alpine qui est plus léger et plus fiable

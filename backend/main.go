@@ -14,6 +14,7 @@ import (
 	"todo-api/models"
 	"todo-api/repository"
 	"todo-api/service"
+	"todo-api/middleware"
 
 	"github.com/gorilla/mux"
 	"github.com/rs/cors"
