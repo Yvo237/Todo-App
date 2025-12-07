@@ -49,16 +49,16 @@ func InitDatabase() (*sql.DB, error) {
 	}
 
 	// Configuration du pool de connexions
-	db.SetMaxOpenConns(25)                 // Maximum 25 connexions ouvertes
-	db.SetMaxIdleConns(5)                  // Maximum 5 connexions inactives
-	db.SetConnMaxLifetime(5 * time.Minute) // Durée de vie max d'une connexion
+	db.SetMaxOpenConns(25)                 
+	db.SetMaxIdleConns(5)                 
+	db.SetConnMaxLifetime(5 * time.Minute) 
 
 	// Test de la connexion
 	if err := db.Ping(); err != nil {
 		return nil, fmt.Errorf("impossible de se connecter à la base de données: %v", err)
 	}
 
-	log.Printf("✅ Connexion à la base de données %s établie", config.Driver)
+	log.Printf(" Connexion à la base de données %s établie", config.Driver)
 
 	// Création des tables si elles n'existent pas
 	if err := createTables(db, config.Driver); err != nil {
@@ -76,7 +76,7 @@ func GetDatabase() *sql.DB {
 // CloseDatabase ferme la connexion à la base de données
 func CloseDatabase() error {
 	if db != nil {
-		log.Println("🔌 Fermeture de la connexion à la base de données")
+		log.Println(" Fermeture de la connexion à la base de données")
 		return db.Close()
 	}
 	return nil
@@ -157,6 +157,6 @@ func createTables(db *sql.DB, driver string) error {
 		return fmt.Errorf("driver non supporté pour la création des tables: %s", driver)
 	}
 
-	log.Println("✅ Tables créées avec succès")
+	log.Println("Tables créées avec succès")
 	return nil
 }
